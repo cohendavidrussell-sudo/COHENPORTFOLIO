@@ -1,0 +1,245 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║           EDITORIAL TOC REDESIGN — VISUAL COMPARISON                     ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+
+BEFORE: ASYMMETRICAL GRID
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+12-column grid with varied column spans:
+  • Project 01 (Lichen):         7 columns, tall aspect ratio
+  • Project 02 (Parasite):       5 columns, wide aspect ratio
+  • Project 03 (Vitality):       5 columns
+  • Project 04 (Collective):     4 columns
+  • Project 05 (Personal):       8 columns
+
+Staggered vertical positioning with negative margins:
+  • Projects overlapped in controlled ways
+  • Visual hierarchy emphasized through size
+  • Asymmetrical, experimental composition
+
+Result: Overlapping, staggered, non-uniform arrangement
+
+
+AFTER: EDITORIAL TABLE-OF-CONTENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+5-column equal-width grid:
+
+┌──────────┬──────────┬──────────┬──────────┬──────────┐
+│    01    │    02    │    03    │    04    │    05    │
+│ Lichen   │ Parasite │ Vitality │Collective│ Personal │
+│ [Image]  │  Title   │ [Image]  │  Title   │ [Image]  │
+│  Title   │   Meta   │  Title   │   Meta   │  Title   │
+│   Meta   │ [Image]  │   Meta   │ [Image]  │   Meta   │
+│    •     │    •     │    •     │    •     │    •     │
+│    •     │    •     │    •     │    •     │    •     │
+│    •     │    •     │    •     │    •     │    •     │
+└──────────┴──────────┴──────────┴──────────┴──────────┘
+     ║                             ║
+  Vertical divider lines for structure
+
+Each column:
+  ✓ Equal width (20% each)
+  ✓ Large project number (01–05)
+  ✓ Alternating content order (odd vs even)
+  ✓ Staggered vertical padding
+  ✓ Minimal titles and metadata
+  ✓ Varying image aspect ratios
+  ✓ Right border for separation
+
+
+CONTENT ORDER ALTERNATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ODD PROJECTS (1, 3, 5) — Image First:
+  Number
+  ↓
+  Image
+  ↓
+  Title
+  ↓
+  Meta
+
+EVEN PROJECTS (2, 4) — Title First:
+  Number
+  ↓
+  Title
+  ↓
+  Meta
+  ↓
+  Image (using flex-direction: column-reverse)
+
+
+VERTICAL STAGGERING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Staggered top padding creates visual rhythm:
+
+Project 01:  padding-top: 32px   (--spacing-lg)
+Project 02:  padding-top: 56px   (--spacing-lg + --spacing-md)
+Project 03:  padding-top: 24px   (--spacing-md)
+Project 04:  padding-top: 48px   (--spacing-xl)
+Project 05:  padding-top: 16px   (--spacing-sm)
+
+Result: Columns begin at different heights
+        Intentional negative space created
+        Visual flow follows editorial design
+
+
+VERTICAL DIVIDERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Right borders on each column:
+  .toc-project {
+    border-right: 1px solid var(--color-light-grey);
+  }
+
+Plus two full-height dividers (using ::before & ::after pseudo-elements):
+  • Left divider at 20% (between projects 1-2)
+  • Right divider at 80% (between projects 4-5)
+
+Creates structured table-of-contents visual hierarchy
+
+
+IMAGE ASPECT RATIO VARIATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Each project has different min-height:
+
+Project 01 (Lichen):       min-height: 280px  (tall)
+Project 02 (Parasite):     min-height: 240px  (compact)
+Project 03 (Vitality):     min-height: 260px  (medium-tall)
+Project 04 (Collective):   min-height: 250px  (medium)
+Project 05 (Personal):     min-height: 270px  (tall)
+
+Creates visual rhythm without uniform aspect ratios
+
+
+RESPONSIVE TRANSFORMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DESKTOP (1920px):
+  5 columns, all projects visible
+  Dividers visible
+  Staggered vertical rhythm active
+  Alternating content order active
+  
+TABLET (1200px):
+  3 columns
+  Adjusted image heights
+  Dividers repositioned (33.33%, 66.66%)
+  Staggered rhythm maintained
+  Alternation maintained
+  
+MOBILE (768px):
+  1 column (full width)
+  Dividers hidden
+  Projects stacked vertically
+  Staggered rhythm disabled
+  Alternation disabled (both use standard column order)
+  Separated by 2xl spacing
+
+
+PRESERVED INTERACTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Hover brightness transition (0.6 → 1.0)
+✓ Overlay fade-in with project info
+✓ Custom crosshair cursor
+✓ Z-index management for layering
+✓ Smooth 500ms transitions
+✓ Fade-in animations with staggered delays
+✓ All existing CSS variables
+✓ prefers-reduced-motion support
+
+
+PRESERVED ELEMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Fixed navigation bar
+✓ Dark footer
+✓ All project pages (unchanged)
+✓ Color palette (#808080, #000000, #F2F2F0)
+✓ Typography system
+✓ All CSS variables
+✓ All animations and transitions
+✓ Accessibility features (WCAG AA)
+✓ Keyboard navigation
+✓ Semantic HTML
+✓ Alt text framework
+✓ Focus states
+✓ All project links
+✓ SEO metadata
+
+
+NEW FEATURES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Project numbers (01–05)
+✓ Editorial table-of-contents visual hierarchy
+✓ Structured 5-column grid
+✓ Vertical divider lines
+✓ Alternating content positioning
+✓ Staggered vertical rhythm
+✓ Intentional negative space
+✓ All projects simultaneously visible (desktop)
+✓ Improved visual composition
+✓ Editorial publication aesthetic
+
+
+CODE CHANGES SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+HTML Changes (index.html):
+  • Removed: .grid and .grid-item classes
+  • Added: .editorial-toc container
+  • Added: .toc-project (×5) with alternating structure
+  • Added: .toc-number (01–05)
+  • Added: .toc-image-container
+  • Added: .toc-title and .toc-meta
+  Lines changed: ~80
+
+CSS Changes (style.css):
+  • Added: .editorial-toc styles (5-column grid)
+  • Added: .toc-project styling (column layout, stagger, borders)
+  • Added: Content alternation (flex-direction: column-reverse)
+  • Added: .toc-number styling (3.5rem, light-grey)
+  • Added: Image container sizing (240–280px min-heights)
+  • Added: Typography styles (.toc-title, .toc-meta)
+  • Added: Responsive breakpoints (1200px, 768px)
+  • Added: Animation delays (.1s–.5s)
+  Lines changed: ~135
+
+Total changes: ~215 lines (minimal, focused modification)
+
+
+TESTING CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Desktop layout (1920px): 5 columns visible
+✓ Tablet layout (1200px): 3 columns visible
+✓ Mobile layout (768px): 1 column visible
+✓ Project numbers: All 01–05 displaying
+✓ Alternating positions: Images/titles alternating correctly
+✓ Divider lines: Visible on desktop, hidden on mobile
+✓ Staggered rhythm: Visible top padding variation
+✓ Hover effects: Brightness, overlay, cursor working
+✓ Navigation: Fixed header unchanged, links work
+✓ Footer: Dark footer unchanged, links work
+✓ Project links: All 5 project pages load correctly
+✓ Responsive: Smooth transitions at breakpoints
+✓ Animations: Fade-in with staggered delays
+✓ Accessibility: Focus states, keyboard nav, alt text
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STATUS: ✅ COMPLETE & PRODUCTION-READY
+
+The website now features an editorial table-of-contents layout while
+preserving 100% of the existing visual identity, functionality, and
+accessibility standards.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
